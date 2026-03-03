@@ -1,0 +1,37 @@
+class Task {
+    private String name;
+
+    public Task(String name) {
+        this.name = name;
+    }
+
+    // Execute task and return success/failure
+    public boolean execute() {
+        System.out.println("Executing " + name + "...");
+        // Simulate success for some tasks
+        if (name.equals("Task2")) {
+            System.out.println(name + " failed!");
+            return false;
+        }
+        System.out.println(name + " completed successfully.");
+        return true;
+    }
+}
+
+public class DependsExecutionSystem {
+    public static void main(String[] args) {
+        Task task1 = new Task("Task1");
+        Task task2 = new Task("Task2");
+        Task task3 = new Task("Task3");
+
+        if (task1.execute()) {
+            if (task2.execute()) {
+                task3.execute();
+            } else {
+                System.out.println("Task3 skipped due to Task2 failure.");
+            }
+        } else {
+            System.out.println("Task2 and Task3 skipped due to Task1 failure.");
+        }
+    }
+}
